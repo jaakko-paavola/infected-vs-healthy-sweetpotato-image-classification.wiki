@@ -8,13 +8,15 @@ In the training step, we train a classifier using a CSV file that must contain t
 
 CSV file doesn't need to be given if using ready-made `plant`, `plant_golden` or `leaf` datasets containing sweet potato images. The segmentation script automatically creates the `Split masked image path` and `Label` columns.
 
-## Arguments
+## Listing arguments
 
 To list all the arguments, run
 
 ```
 python train.py --help
 ```
+
+## Arguments
 
 Here is an explanation of the arguments:
 
@@ -28,6 +30,20 @@ Here is an explanation of the arguments:
 - Save argument (`-s`/`--save` or `-nos`/`--no-save`) specifies if the trained model should be saved. *We save the model as a default.* You can give the `--no-save` argument if you want to dry-run the training process.
 - Verbosity argument (`-v` or `--verbose`) specifies if print more specific logs during the training.
 
+## Outputs
+
+Unless `-nos`/`--no-save` flag is used, after the training we store the trained model file (`.pt`-file for ResNet, Inception V3 and Vision Transformer, `.joblib`-file for Bag-of-visual-words) to `DATA_FOLDER_PATH/models` folder and the training results in `DATA_FOLDET_PATH/models.csv` which contains all trained models.
+
+## Listing trained models
+
+You can list all the trained models with:
+
+```
+python3 help.py -l
+```
+
+You can find the information for the trained models also from the `DATA_FOLDER_PATH/models.csv` file.
+
 ## Examples
 
 Train ResNet18 classifier using existing plant dataset
@@ -36,13 +52,13 @@ Train ResNet18 classifier using existing plant dataset
 python3 train.py -m resnet18 -d plant
 ```
 
-Train ResNet18 classifier using existing plant dataset as binary classifier as VD vs Non-VD. Conditions for the dataset are `CSV`, `FMV`, `Healthy` and `VD` that have corresponding labels `0`, `1`, `2` and `3`.
+Train ResNet18 classifier using existing plant dataset as a binary classifier as VD vs Non-VD. Conditions for the dataset are `CSV`, `FMV`, `Healthy` and `VD` that have corresponding labels `0`, `1`, `2` and `3`.
 
 ```
 python3 train.py -m resnet18 -d plant -b -bl 3
 ```
 
-Train Inception V3 classfier specifying custom hyperparameter file
+Train Inception V3 classifier specifying custom hyperparameter file
 
 ```
 python3 train.py -m inception_v3 -p /full/path/to/the/hyperparams_custom.yaml
@@ -70,4 +86,10 @@ Train ResNet classifier without image augmentation using existing leaf dataset
 
 ```
 python3 train.py -m resnet18 -d leaf --no-augmentation
+```
+
+Train Inception V3 classifier with existing plant_golden dataset without saving the model
+
+```
+python3 train.py -m inception_v3 -d plant_golden --no-save
 ```
