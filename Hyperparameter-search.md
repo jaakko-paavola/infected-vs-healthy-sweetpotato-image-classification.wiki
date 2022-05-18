@@ -30,6 +30,7 @@ Options:
                                   separated list of optimizers, e.g.:
                                   adam,adamw,rmsprop,sgd,adagrad.  [default:
                                   adam,adamw]
-  --help                          Show this message and exit.```
+  --help                          Show this message and exit.
+```
 
 Run the hyperparameter search with desired options and after it finishes successfully, look into the 'data' sub-directory. You should find a file with a filename starting with 'TOP_10_hyperparameter_search_results, such as Top_10_hyperparameter_search_results_at_2022-05-17 23:34:26.csv. Inside the file there are the information of the 10 best hyperparameter search trials in terms of the value of the loss function.
