@@ -1,6 +1,6 @@
 # Training
 ```
-Usage: train.py [OPTIONS]
+Usage: {python3} train.py [OPTIONS]
 
 Options:
   -m, --model [resnet18|inception_v3|vision_transformer]
