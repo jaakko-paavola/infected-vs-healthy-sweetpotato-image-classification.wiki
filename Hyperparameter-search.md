@@ -1,14 +1,17 @@
-`Usage: hyperparameter_search.py [OPTIONS]
+```
+Usage: {python3} hyperparameter_search.py [OPTIONS]
+
 Options:
   -m, --model [resnet18|inception_v3|vision_transformer]
                                   Model architechture.  [required]
   -e, --no_of_epochs INTEGER      Number of epochs in training loop.
+                                  [default: 20]
   -es, --early_stopping_counter INTEGER
                                   Number of consequtive epochs with no
                                   improvement in loss until trial is stopped.
                                   Default: ~one third of no of epochs.
   -t, --no_of_trials INTEGER      Number of hyperparamter search trials in
-                                  training loop.
+                                  training loop.  [default: 20]
   -d, --dataset [plant|plant_golden|leaf]
                                   Already available dataset to use to train
                                   the model. Give either -d or -csv, not both.
@@ -25,8 +28,8 @@ Options:
   -o, --optimizers TEXT           Which optimizer algorithms to include in the
                                   hyperparameter search. Give a comma-
                                   separated list of optimizers, e.g.:
-                                  adam,adamw,rmsprop,sgd,adagrad.  Default:
-                                  adam,adamw
-  --help                          Show this message and exit.`
+                                  adam,adamw,rmsprop,sgd,adagrad.  [default:
+                                  adam,adamw]
+  --help                          Show this message and exit.```
 
 Run the hyperparameter search with desired options and after it finishes successfully, look into the 'data' sub-directory. You should find a file with a filename starting with 'TOP_10_hyperparameter_search_results, such as Top_10_hyperparameter_search_results_at_2022-05-17 23:34:26.csv. Inside the file there are the information of the 10 best hyperparameter search trials in terms of the value of the loss function.
