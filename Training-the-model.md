@@ -1,5 +1,29 @@
 # Training
+```
+Usage: train.py [OPTIONS]
 
+Options:
+  -m, --model [resnet18|inception_v3|vision_transformer]
+                                  Model architechture.  [required]
+  -d, --dataset [plant|plant_golden|leaf]
+                                  Already available dataset to use to train
+                                  the model. Give either -d or -csv, not both.
+  -csv, --data-csv TEXT           Full file path to dataset CSV-file created
+                                  during segmentation. Give either -d or -csv,
+                                  not both.
+  -b, --binary                    Train binary classifier instead of
+                                  multiclass classifier.  [default: False]
+  -p, --params-file TEXT          Full file path to hyperparameter-file used
+                                  during the training. File must be a YAMl
+                                  file and similarly structured than
+                                  hyperparams.yaml.
+  -aug, --augmentation            Use data-augmentation for the training.
+                                  [default: True]
+  -s, --save                      Save the trained model and add information
+                                  to model dataframe.  [default: True]
+  -v, --verbose                   Print verbose logs.  [default: False]
+  --help                          Show this message and exit.
+```
 In the training step, we train a classifier using a CSV file that must contain the following columns:
 
 - `Condition` that corresponds to the human-readable class of the plant/leaf, eg. `Healthy`
