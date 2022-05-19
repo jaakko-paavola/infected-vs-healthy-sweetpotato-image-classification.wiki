@@ -1,4 +1,5 @@
-Here you tell how to do predictions!
+# Predicting
+
 ```
 Usage: {python3} predict.py [OPTIONS]
 
