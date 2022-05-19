@@ -1,5 +1,3 @@
-Here you tell how to install the application environment!
-
 ## Deployment on Gradient
 The simplest way to start using the segmentation and the classifier is to use it on Paperspace [Gradient](https://console.paperspace.com) that offers free GPU resources with a timeout of 6 hours. We have created an account on Gradient for our client to use. Just log in on  with the credentials we have shared with you, open the project 'SweetpotatoClassification' and the notebook 'Sweetpotato classification notebook container with data'. It will now display the notebook's page, where you can choose 'start' to start a notebook instance. Wait until the status of the notebook has changed to "Running". Note that you may get some error message in a pop-up box at the bottom of the page, e.g., when there is no free GPU resource available. If there is no free GPU available, you usually have to wait only for some minutes, and try again, although at other times the notebook may refuse to start for that or an unknown reason for up to hours.
 
