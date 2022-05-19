@@ -10,3 +10,38 @@ If you exceed the 5 GB limit, you will start getting error messages about having
 If there have been changes (or you suspect there may have been changes) in the Github repository of this project, open a terminal in JupyterLab and run 'git pull' while in /notebooks directory. It will update the code (the contents of the repository), but won't touch the data at all. Even when you stop the notebook instance, all the files you have uploaded or updated with git pull in your 5 GB persistent notebook partition will persist and thus you can continue from where you left off when you start the notebook instance again. BUT: there are a few dependencies that you must install every time you start the notebook instance again, because the environment with all the dependencies is not located in the persistent partition (probably not worth your while trying to install a venv with all the dependencies in the persistent partition to remedy this; we have tried and failed to get it working). For getting the dependencies installed, open the included FOR_QUICKSTART_ON_GRADIENT_RUN_ME.ipynb notebook in JupyterLab. The first cell is the one installing the dependencies, and it only takes a minute or so. The remaining cells are templates for you to run the scripts with your desired command line arguments: just add in the argument handles (-{letter(s)} or --{word(s)}) and the parameter values you want to give them.
 
 If you want to hook up Visual Studio Code (or some other IDE) with Gradient to use an interactive window session that sends the code in your IDE to Gradient to be executed using a GPU, first copy the URL of the JupyterLab window, e.g., https://nvokxgwxsy.clg07azjl.paperspacegradient.com. Then in JupyterLab, open a terminal and key in 'env'. In the list printed on the terminal, find the entry JUPYTER_TOKEN=*********************************** and copy the about 30-character token, only the value not the key. In your IDE you need to open a connection to a remote Jupyter server and then paste https://nvokxgwxsy.clg07azjl.paperspacegradient.com/?token=*********************************** as the URI of the server, where *** is the token's value. Now when you open an interactive window (or notebook) on your IDE (on VS Code you may need to do a 'reload' from Command Palette to get it connect to the remote) you should get it starting a session showing a kernel 'Python 3 (ipykernel)'. Now all the code you key in or send from the editor to the interactive window should interrogate the remote Jupyter server on Gradient. You can test running torch.cuda.is_available() and should get True as a sign that the kernel has a GPU available.
+
+## Deployment on local computer
+
+### Setup
+
+First and foremost, install the latest version of Python 3, e.g. from [here](https://www.python.org/downloads/)
+
+Clone the git repository to your local computer with `git clone git@github.com:Jakoviz/Infected-sweetpotato-classification.git && cd Infected-sweetpotato-classification`
+
+### site-packages
+
+1. Create a virtual environment named venv with `python3 -m venv venv`
+2. Active virtual environment with `source venv/bin/activate`
+3. Install requirements from requirements.txt with `pip3 install -r requirements.txt`
+4. After installing a new site-package, update the `requirements.txt` by running `pip3 freeze > requirements.txt`
+
+### local environment variables
+
+1. Create file `.env` on the folder root (`.env`-files are gitignored)
+2. Add the following content to the file and fill out the path:
+
+```bash
+DATA_FOLDER_PATH="/path/to/the/data"
+```
+
+`DATA_FOLDER_PATH` is the path to your `data` folder. Each image path is then relative to the `DATA_FOLDER`, something like `DATA_FOLDER_PATH + "Data/Trial_01/Dataset_01/...`
+
+During the project, we had a folder called `data`, which had all image data, csv-files, and saved models, in the project root on our local devices (`data/` is in .gitignore). We suggest the same format, i.e., creating a folder called `data` in the cloned repository and setting that as the `DATA_FOLDER_PATH`, e.g.
+
+```bash
+DATA_FOLDER_PATH="/home/username/Infected-sweetpotato-classification/data"
+```
+
+This way all files generated when running our scripts will be saved in the same place with the project files.
+
