@@ -48,7 +48,7 @@ Once the prediction is done, the script outputs the probability for each class a
 
 ## Examples
 
-Let's predict the binary label for image `data/segmented_plants/plant_index_1.png` using a specific trained model:
+Let's predict the binary label for image `data/segmented_plants/plant_index_1.png` using a specific trained model with id `d29zt7q2`:
 
 ```bash
 python3 predict.py \
