@@ -32,8 +32,15 @@ About the Excel: which headers, what content
 
 ## Outputs
 
-The segmented leaves will be saved in the path designated by the argument `-o` or `--output-path`.
+The segmented plants or leaves are saved in the path designated by the argument `-o` or `--output-path`. Additionally, a csv-file with the file paths is saved to the same location. The columns of the resulting file are `Original image path`, `Masked image path`, `Genotype` and `Condition`, for each segmented plant or leaf.
+
 
 In the original dataset, some plants overlapped with each other so that they could not be segmented automatically. For this, the script keeps track of the number of plants that an image is supposed to have (number of rows with the same value in column `Masked image path`) and the number of segmented plants per image. If the numbers match, the resulting file names will have the number corresponding to the column `Plant`. If the numbers do not match, the plants will still be segmented, but the number of plant will be marked with a `?`, and the corresponding file paths will be displayed in the console.
 
 ## Examples
+If you have a plant data file in a location `path/plant_data.xlsx`, and you would like to save the segmented leaves in the folder `data/segmented_plants`, you can use the command below. With the argument `--verbose` there will be more detailed information during the segmentation. 
+
+```
+python3 segment.py --excel-path data/plant_data.xlsx --type plant --output-path data/segmented_plants --verbose
+```
+
