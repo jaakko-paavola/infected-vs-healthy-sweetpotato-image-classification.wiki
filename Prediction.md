@@ -24,7 +24,7 @@ If the model was trained as a binary classifier, the prediction is done for the 
 
 * The input (`-i` or `--input`) is the path to an image for which the classification is done. **This is required**. Can either be relative (e.g. `data/segmented_images/image1.png`) or absolute (e.g. `/home/username/Infected-sweetpotato-classification/data/segmented_images/image1.png`).
 
-* The identifier (`-id` or `--identifier`) is an identifier of a model trained and saved in the [training step](https://github.com/Jakoviz/Infected-sweetpotato-classification/wiki/Training-the-model). You can find the identifiers of the saved models from `data/models.csv` or running `python3 help.py -l`, or some other place where your models are saved, which is specified in the `.env`-file. For more information regarding this, please see [our guide on local environment variables](https://github.com/Jakoviz/Infected-sweetpotato-classification/wiki/Installing#local-environment-variables).
+* The identifier (`-id` or `--identifier`) is an identifier of a model trained and saved in the [training step](https://github.com/Jakoviz/Infected-sweetpotato-classification/wiki/Training-the-model). You can find the identifiers of the saved models from `<DATA_FOLDER_PATH>/models.csv` or running `python3 help.py -l`, `DATA_FOLDER_PATH` is specified in the `.env`-file. For more information regarding this, please see [our guide on local environment variables](https://github.com/Jakoviz/Infected-sweetpotato-classification/wiki/Installing#local-environment-variables).
 
 * The model architecture (`-m` or `--model`) to use for prediction. The accepted values `resnet18`, `inception_v3`, `vision_transformer` and `bag_of_words`.
 
