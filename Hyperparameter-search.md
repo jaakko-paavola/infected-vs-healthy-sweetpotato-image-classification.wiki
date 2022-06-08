@@ -1,17 +1,18 @@
 ```
-Usage: {python3} hyperparameter_search.py [OPTIONS]
+Usage: hyperparameter_search.py [OPTIONS]
 
 Options:
-  -m, --model [resnet18|inception_v3|vision_transformer]
+  -m, --model [resnet18|inception_v3|vision_transformer|bag_of_words]
                                   Model architechture.  [required]
   -e, --no_of_epochs INTEGER      Number of epochs in training loop.
-                                  [default: 20]
+                                  [default: 50]
   -es, --early_stopping_counter INTEGER
                                   Number of consequtive epochs with no
                                   improvement in loss until trial is stopped.
-                                  Default: ~one third of no of epochs.
+                                  Default: (the floor of) one-seventh of the
+                                  no. of epochs.
   -t, --no_of_trials INTEGER      Number of hyperparamter search trials in
-                                  training loop.  [default: 20]
+                                  training loop.  [default: 50]
   -d, --dataset [plant|plant_golden|leaf]
                                   Already available dataset to use to train
                                   the model. Give either -d or -csv, not both.
@@ -22,14 +23,15 @@ Options:
                                   multiclass classifier.  [default: False]
   -aug, --augmentation            Use data-augmentation for the training.
                                   [default: True]
-  -s, --save                      Save the trained model and add information
-                                  to model dataframe.  [default: True]
   -v, --verbose                   Print verbose logs.  [default: False]
   -o, --optimizers TEXT           Which optimizer algorithms to include in the
                                   hyperparameter search. Give a comma-
                                   separated list of optimizers, e.g.:
                                   adam,adamw,rmsprop,sgd,adagrad.  [default:
                                   adam,adamw]
+  -ob, --objective_function [F1_score|accuracy|cross_entropy_loss]
+                                  What is the function the value of which we
+                                  try to optimize?  [default: F1_score]
   --help                          Show this message and exit.
 ```
 
