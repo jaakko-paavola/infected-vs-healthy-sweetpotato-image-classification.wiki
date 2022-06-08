@@ -1,9 +1,9 @@
 # Training
 ```
-Usage: {python3} train.py [OPTIONS]
+Usage: train.py [OPTIONS]
 
 Options:
-  -m, --model [resnet18|inception_v3|vision_transformer]
+  -m, --model [resnet18|inception_v3|vision_transformer|bag_of_words]
                                   Model architechture.  [required]
   -d, --dataset [plant|plant_golden|leaf]
                                   Already available dataset to use to train
@@ -13,14 +13,23 @@ Options:
                                   not both.
   -b, --binary                    Train binary classifier instead of
                                   multiclass classifier.  [default: False]
+  -bl, --binary-label INTEGER     Binary label when dataset has more than two
+                                  labels. Classification is done using one-vs-
+                                  rest, where the binary label corresponds to
+                                  the one compared to other labels.
   -p, --params-file TEXT          Full file path to hyperparameter-file used
                                   during the training. File must be a YAMl
                                   file and similarly structured than
                                   hyperparams.yaml.
-  -aug, --augmentation            Use data-augmentation for the training.
-                                  [default: True]
-  -s, --save                      Save the trained model and add information
-                                  to model dataframe.  [default: True]
+  -pn, --params-name TEXT         Name for the set of hyperparameter values to
+                                  use. This is the top level name from the
+                                  file, for example
+                                  "resnet18_plant_multiclass".
+  -aug, --augmentation / -no-aug, --no-augmentation
+                                  Use data-augmentation for the training.
+                                  [default: aug]
+  -s, --save / -nos, --no-save    Save the trained model and add information
+                                  to model dataframe.  [default: s]
   -v, --verbose                   Print verbose logs.  [default: False]
   --help                          Show this message and exit.
 ```
