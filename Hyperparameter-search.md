@@ -63,4 +63,30 @@ zbgt0ex3-resnet18-2022-05-18 09:10:32.818493
 |5                                                                                                                                                                                                           |1.2684390544891357|2022-05-18 08:44:54.387731|2022-05-18 08:48:51.751993|0 days 00:03:57.364262|0.9600408683066464|(0.95, 0.999)                                                                                                                                                                          |0.18210481053635985|6.43336916300404e-05  |0.004328343760822427  |0.015873258241182853|0.9809751252184364|Adam            |0.04423696250609977  |COMPLETE|
 |1                                                                                                                                                                                                           |1.2821333805720012|2022-05-18 08:30:36.754506|2022-05-18 08:34:23.639478|0 days 00:03:46.884972|0.9199293071929582|(0.95, 0.999)                                                                                                                                                                          |0.12460765594301818|9.181441318071845e-05 |0.007849414312748798  |0.010371378521356845|0.9361323393247758|Adam            |0.08607394249124675  |COMPLETE|
 
-Next, you can copy-paste the hyperparameter values of a model you would like to train (this time train it with a bit more data as validation dataset can be included in the training) to hyperparams.yaml file under the part listing that model architecture's parameters, and finally test it with a totally unseen proportion of the data to give you an unbiased evaluation about the generalizeability of the model. Generally, you would probably want to start from the best-ranked model, unless you have some doubt about its generalizeability based on the graphs that the hyperparameter search plotted for it. When you have copy-pasted the hyperparameter values, run train.py script (see the respective instructions).
+Next, you can copy-paste the hyperparameter values of a model you would like to train to hyperparams.yaml file under new name. For the first model model we would add the following to the hyperparams.yaml
+
+
+```
+my_new_hyperparams:
+  OPTIMIZER: Adam
+  N_EPOCHS: 40
+  BATCH_SIZE_TRAIN: 64
+  BATCH_SIZE_TEST: 64
+  LR: 1.01813380310509e-05
+  WEIGHT_DECAY: 0.052652668591758
+  DAMPENING: 0.100475143115719
+  MOMENTUM: 0.916210156003084
+  EPS: 9.99896532073976e-05
+  BETAS: (0.9, 0.949)
+  LR_DECAY: 0.04131346497566
+  ALPHA: 0.918959773076573
+  NUM_HEADS: N/A
+  DROPOUT: N/A
+<the rest of the file>
+resnet18_plant_binary:
+ ...
+
+
+```
+ 
+and finally test it with a totally unseen proportion of the data to give you an unbiased evaluation about the generalizeability of the model. Generally, you would probably want to start from the best-ranked model, unless you have some doubt about its generalizeability based on the graphs that the hyperparameter search plotted for it. When you have copy-pasted the hyperparameter values, run train.py script (see the respective instructions).
