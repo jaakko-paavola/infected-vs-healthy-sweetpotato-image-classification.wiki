@@ -65,7 +65,6 @@ zbgt0ex3-resnet18-2022-05-18 09:10:32.818493
 
 Next, you can copy-paste the hyperparameter values of a model you would like to train to hyperparams.yaml file under new name. For example for the first (best) model we would add the following section named `my_new_hyperparams` to the hyperparams.yaml
 
-
 ```
 my_new_hyperparams:
   OPTIMIZER: AdamW
@@ -85,8 +84,10 @@ my_new_hyperparams:
 <the rest of the hyperparams file>
 resnet18_plant_binary:
  ...
-
-
 ```
- 
-and finally test it with a totally unseen proportion of the data to give you an unbiased evaluation about the generalizeability of the model. Generally, you would probably want to start from the best-ranked model, unless you have some doubt about its generalizeability based on the graphs that the hyperparameter search plotted for it. When you have copy-pasted the hyperparameter values, run train.py script (see the respective instructions).
+
+The search result CSV will contain some extra columns like `number`, `value`, `datetime_start`, `datetime_complete`, `duration` and `state` which we don't want to add to the hyperparams.yaml.
+
+We can finally train and test our new model with totally unseen data by using the hyperparams in the training by giving `-pn` or `--params-name` and using the name for hyperparams we added to the hyperparams.yaml (or other hyperparams YAML file). Training the model and testing the trained model (during training) with unseen data will give you an final unbiased evaluation about the generalizeability of the model, this is referred to as `f1_score` in the `models.csv`. 
+
+Generally, you want to start the training from the best-ranked model, unless you have some doubt about its generalizability based on the graphs that the hyperparameter search plotted for it.
