@@ -116,10 +116,10 @@ Train bag-of-vision-words classifier with verbose logs using existing leaf datas
 python3 train.py -m bag_of_words -d leaf -v
 ```
 
-Train ResNet classifier without image augmentation using existing leaf dataset
+Train ResNet classifier without image augmentation using existing leaf dataset and custom hyperparameter set
 
 ```
-python3 train.py -m resnet18 -d leaf --no-augmentation
+python3 train.py -m resnet18 -d leaf --no-augmentation -pn my_custom_hyperparams
 ```
 
 Train Inception V3 classifier with existing plant_golden dataset without saving the model
