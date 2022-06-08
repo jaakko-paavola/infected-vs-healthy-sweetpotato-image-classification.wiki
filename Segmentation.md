@@ -44,5 +44,5 @@ If you have a plant data file in a location `path/plant_data.xlsx`, and you woul
 python3 segment.py --excel-path <full file path>/data/plant_data.xlsx --type plant --output-path <full file path>/data/segmented_plants --verbose
 ```
 
-We have given example Excel files for leaf and plant segmentation. For plant segmentation, you can see `plant_segmentation_example_file.xlsx` file and for the leaf data you can use `leaf_data.xlsx`. The example plant data file contains rows only for the Trial 1 Dataset 1, the leaf data file contains all leaf data. 
+We have given example Excel files for leaf and plant segmentation. For plant segmentation, you can see `plant_segmentation_example_file.xlsx` file and for the leaf data you can use `leaf_data.xlsx`. The example plant data file contains rows only for the Trial 1 Dataset 1, the leaf data file contains all leaf data.
 
