@@ -4,11 +4,11 @@
 Usage: segment.py [OPTIONS]
 
 Options:
-  -e, --excel-path TEXT    Full file path to the Excel-file.
+  -e, --excel-path TEXT    Full file path to the Excel file.
   -t, --type [plant|leaf]  Whether the given image data is images of plants or
                            leaves.  [required]
 
-  -o, --output-path TEXT   Folder where the resulting csv and segmented images
+  -o, --output-path TEXT   Full file path to the folder where the resulting CSV and segmented images
                            will be placed. By default they are placed in
                            data/segmented_leaves for leaves and in
                            data/segmented_plants for plants
@@ -32,7 +32,7 @@ About the Excel: which headers, what content
 
 ## Outputs
 
-The segmented plants or leaves are saved in the path designated by the argument `-o` or `--output-path`. Additionally, a csv-file with the file paths is saved to the same location. The columns of the resulting file are `Original image path`, `Masked image path`, `Genotype` and `Condition`, for each segmented plant or leaf.
+The segmented plants or leaves are saved in the path designated by the argument `-o` or `--output-path`. Additionally, a csv-file with the file paths is saved to the same location. The columns of the resulting file are `Split original image path`, `Split masked image path`, `Genotype` and `Condition`, for each segmented plant or leaf. **`Split masked image path` and `Label` columns are required for training and hyperparameter search, please don't rename or remove these columns!**
 
 
 In the original dataset, some plants overlapped with each other so that they could not be segmented automatically. For this, the script keeps track of the number of plants that an image is supposed to have (number of rows with the same value in column `Masked image path`) and the number of segmented plants per image. If the numbers match, the resulting file names will have the number corresponding to the column `Plant`. If the numbers do not match, the plants will still be segmented, but the number of plant will be marked with a `?`, and the corresponding file paths will be displayed in the console.
@@ -41,6 +41,6 @@ In the original dataset, some plants overlapped with each other so that they cou
 If you have a plant data file in a location `path/plant_data.xlsx`, and you would like to save the segmented leaves in the folder `data/segmented_plants`, you can use the command below. With the argument `--verbose` there will be more detailed information during the segmentation. 
 
 ```
-python3 segment.py --excel-path data/plant_data.xlsx --type plant --output-path data/segmented_plants --verbose
+python3 segment.py --excel-path <full file path>/data/plant_data.xlsx --type plant --output-path <full file path>/data/segmented_plants --verbose
 ```
 
