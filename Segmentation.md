@@ -37,6 +37,8 @@ The segmented plants or leaves are saved in the path designated by the argument 
 
 In the original dataset, some plants overlapped with each other so that they could not be segmented automatically. For this, the script keeps track of the number of plants that an image is supposed to have (number of rows with the same value in column `Masked image path`) and the number of segmented plants per image. If the numbers match, the resulting file names will have the number corresponding to the column `Plant`. If the numbers do not match, the plants will still be segmented, but the number of plant will be marked with a `?`, and the corresponding file paths will be displayed in the console.
 
+**Please sanity check the results for each folder and re-segment the folders that are marked with "?" index in the output CSV.** If the segmentation for some image failed, but produced accidentally corrent amount of images, we have no way to know that the segmentation failed. Therefore it is important to check each folder, also the folders that seemed to be segmented correctly.
+
 ## Examples
 If you have a plant data file in a location `path/plant_data.xlsx`, and you would like to save the segmented leaves in the folder `data/segmented_plants`, you can use the command below. With the argument `--verbose` there will be more detailed information during the segmentation. 
 
