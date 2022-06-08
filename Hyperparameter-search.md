@@ -86,7 +86,7 @@ resnet18_plant_binary:
  ...
 ```
 
-The search result CSV will contain some extra columns like `number`, `value`, `datetime_start`, `datetime_complete`, `duration` and `state` which we don't want to add to the hyperparams.yaml. For the `EPOCH` we want to use the `best_epoch` column value. For `BATCH_SIZE_TRAIN` and `BATCH_SIZE_TEST` use 64 as a default, but decrease to 32 if you run out of CUDA memory. Vision transformer model is the only model that uses `NUM_HEADS` and `DROPOUT` values in the hyperparams, but you can keep the as `N/A` for other models.
+The search result CSV will contain some extra columns like `number`, `value`, `datetime_start`, `datetime_complete`, `duration` and `state` which we don't want to add to the hyperparams.yaml. For the `N_EPOCH` we want to use the `best_epoch` column value. For `BATCH_SIZE_TRAIN` and `BATCH_SIZE_TEST` use 64 as a default, but decrease to 32 if you run out of CUDA memory. Vision transformer model is the only model that uses `NUM_HEADS` and `DROPOUT` values in the hyperparams, but you can keep the as `N/A` for other models.
 
 We can finally train and test our new model with totally unseen data by using the hyperparams in the training by giving `-pn` or `--params-name` as an argument for the training script (in this case we would give `-pn my_new_hyperparams` as the argument), giving the name for hyperparams set we added to the hyperparams.yaml (or other hyperparams YAML file). Training the model and testing the trained model (during training) with unseen data will give you an final unbiased evaluation about the generalizeability of the model, this is referred to as `f1_score` in the `models.csv` in the output of the training script.
 
