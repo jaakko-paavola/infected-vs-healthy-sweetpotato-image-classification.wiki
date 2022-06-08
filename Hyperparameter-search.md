@@ -45,7 +45,7 @@ python hyperparameter_search.py --help
 
 ## Usage
 
-Run the hyperparameter search with desired options. **If you don't know which options to choose, run with the default options and try the search for each model.** 
+Run the hyperparameter search with desired options. **If you don't know which options to choose, run with the default options and run the search for each model.** 
 
 After the search finishes successfully, you find the search results from the `DATA_FOLDER_PATH` which you set up in the [installation](https://github.com/Jakoviz/Infected-sweetpotato-classification/wiki/Installing) guide. You should find a file with a filename starting with 'TOP_10_hyperparameter_search_results', such as Top_10_hyperparameter_search_results_at_2022-05-17 23:34:26.csv. Inside the file there is the information about the best ten hyperparameter search trials in terms of the value of the loss function in the order of best to worst, like so:
 ```
