@@ -20,7 +20,7 @@ If you want to hook up Visual Studio Code (or some other IDE) with Gradient to u
 
 First and foremost, install the latest version of Python 3, e.g. from [here](https://www.python.org/downloads/)
 
-Clone the git repository to your local computer with `git clone git@github.com:Jakoviz/Infected-sweetpotato-classification.git && cd Infected-sweetpotato-classification`
+Clone the git repository to your local computer with `git clone https://github.com/Jakoviz/Infected-sweetpotato-classification.git && cd Infected-sweetpotato-classification`
 
 ### site-packages
 
